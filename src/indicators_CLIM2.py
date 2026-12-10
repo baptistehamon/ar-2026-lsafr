@@ -7,7 +7,7 @@ import xarray as xr
 from xclim.indicators import atmos
 import xclim.ensembles
 
-from climchangeag.suitability.helpers import frequency_to_year_with_event
+from .helpers import frequency_to_year_with_event
 
 CLIM_PATH = Path(r"R:\DATA\EXPLORE2")
 OUTPUT_PATH = Path(r'R:\DATA\FRLUSDB\indicators')

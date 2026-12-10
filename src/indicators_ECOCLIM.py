@@ -10,7 +10,7 @@ import xclim.ensembles
 
 import pynar.phenology as pn
 
-from climchangeag.suitability.helpers import frequency_to_year_with_event
+from .helpers import frequency_to_year_with_event
 
 CLIM_PATH = Path(r"R:\DATA\EXPLORE2")
 OUTPUT_PATH = Path(r'R:\DATA\FRLUSDB\indicators')
