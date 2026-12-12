@@ -1,5 +1,4 @@
-# ar-2026-lsafr
-[Article-Repo] Evaluating Land Suitability: The Importance of Agroclimate Indicators Thresholds and Crop Phenology
+# [Article-Repo] Evaluating Land Suitability: The Importance of Agroclimate Indicators Thresholds and Crop Phenology
 
 ## Abstract
 
@@ -56,3 +55,44 @@ This folder contains the code used for the analysis and the notebooks used to ge
 | [Figure S7](./figs/wheat_climate_criteria_CLIM2vsECOCLIM_2071-2100_raw.png) | [x](./notebooks/suitability.ipynb) | Comparison of the end-of-century suitability between CLIM2 and ECOCLIM and the associated difference. |
 | [Figure S8](./figs/wheat_suitability_ensemble_stats_CLIM2-CLIM1_raw.png) | [x](./notebooks/suitability.ipynb) | Statistics of differences between CLIM2 and CLIM1 suitability across the GCM/RCM pairs. |
 | [Figure S9](./figs/wheat_suitability_ensemble_stats_ECOCLIM-CLIM2_raw.png) | [x](./notebooks/suitability.ipynb) | Statistics of differences between ECOCLIM and CLIM2 suitability across the GCM/RCM pairs. |
+
+## Usage
+
+### Installation
+
+To run the code, you will need to set up a Python environment with the required dependencies. You can do this by creating a new conda environment using the provided `environment.yml` file as follows:
+
+```bash
+conda env create -f environment.yml
+```
+
+You will also need to install the `pynar` package, which is not yet available on `conda`, nor on `pip`. To install it, you will first need to clone the repository and then install it using `pip`:
+
+```bash
+git clone https://forge.inrae.fr/agroclim/Indicators/OutilsPourIndicateurs/fonctionspython/pynar.git
+cd pynar
+pip install .
+```
+
+### Data
+
+The following data is required to conduct the analysis:
+
+| Name | Description | Reference |
+| ---- | ----------- |-----------|
+| Explore2 | Historical and projected climate data. | Soubeyroux, J.-M., Marson, P., Corre, L., Robin, Y., & Sauquet, E. (2024). Explore 2 dataset: A set of regionalized and bias corrected climate projections for impact studies over France. [Data set]. ESPRI/IPSL. https://doi.org/10.14768/4ABA213F-AD73-431D-B914-88CE1B42468D |
+| Information on SAFRAN cells | Soil and terrain information for SAFRAN grid cells. | Bertuzzi, P., Clastre, P., & Aubry, M. (2022). Information sur les mailles SAFRAN [Data set]. Recherche Data Gouv. https://doi.org/10.57745/1PDFNL |
+| Crop yields, area and production in France 1900-2018 | Historical observed wheat yields in France. | Schauberger, B., Kato, H., Kato, T., Watanabe, D., & Ciais, P. (2022). French crop yield, area and production data for ten staple crops from 1900 to 2018 at county resolution. Scientific Data, 9(1), 38. https://doi.org/10.1038/s41597-022-01145-4 |
+| Contours des départements français issus d'OpenStreetMap | Shapefile of French departments. | OpenStreetMap contributors under ODbL licence ([URL](https://www.data.gouv.fr/datasets/contours-des-departements-francais-issus-d-openstreetmap)) |
+| Contours des régions françaises sur OpenStreetMap | Shapefile of French regions. | OpenStreetMap contributors under ODbL licence ([URL](https://www.data.gouv.fr/datasets/contours-des-regions-francaises-sur-openstreetmap)) |
+
+### Analysis
+
+The analysis can be reproduced by running the scripts in the [_src_](./src/) directory. Note that the paths to the data files need to be updated. The scripts should be run in the following order:
+
+1. `indicators_<method>.py` to compute the climate and ecoclimate indicators for the LSA for the three methods (CLIM1, CLIM2, ECOCLIM).
+2. `suitability.py` to conduct the LSA for the three methods (the scripts will need to be run three times, one for each method, by changing the `mtd` variable in the script Line 24).
+3. `regions_suitability.py` to aggregate the suitability results at the regional level.
+4. `department_suitability.py` to aggregate the suitability results at the department level.
+5. `preprocess_yield.py` to prepare the observed yield data for comparison with suitability.
+6. `preprocess_ensemble.py` to prepare the GCM-RCM projection data for ensemble statistics.
